@@ -1,0 +1,109 @@
+/* Colors come from the Catppuccin Mocha - Blue theme; this file only tweaks structure. */
+
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar {
+  border: none !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  box-shadow: none !important;
+}
+
+:root {
+  --tab-border-radius: 6px !important;
+  --toolbarbutton-border-radius: 6px !important;
+}
+
+.tab-background,
+#urlbar-background,
+#searchbar,
+.urlbar-input-container,
+.urlbarView-row-inner {
+  border-radius: 6px !important;
+}
+
+/* Mauve accent on focus */
+#urlbar[focused="true"] > #urlbar-background {
+  outline: 1px solid #cba6f7 !important;
+  outline-offset: -1px !important;
+}
+
+/* Thinner tabs, no separators, close button only on selected tab */
+:root {
+  --tab-min-height: 30px !important;
+}
+
+.tabbrowser-tab::before,
+.tabbrowser-tab::after {
+  display: none !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-close-button {
+  display: none !important;
+}
+
+/* Compact URL bar, fewer icons */
+#urlbar {
+  --urlbar-height: 30px !important;
+  --urlbar-toolbar-height: 36px !important;
+}
+
+#star-button-box,
+#urlbar-go-button {
+  display: none !important;
+}
+
+/* Auto-hide navigation bar: the whole nav-bar (URL bar, downloads,
+   extensions, etc.) is invisible until the URL bar is focused (Ctrl+L,
+   click, new tab) or a popup from one of its buttons is open. */
+#navigator-toolbox {
+  position: relative !important;
+  z-index: 100 !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+
+/* Out of the layout flow so it takes no space, but still focusable */
+#nav-bar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+
+  height: 40px !important;
+  min-height: 40px !important;
+  overflow: visible !important;
+  align-items: center !important;
+  z-index: 1000 !important;
+
+  opacity: 0 !important;
+  pointer-events: none !important;
+
+  background: var(--toolbar-bgcolor, #1e1e2e) !important;
+  transition: opacity 120ms ease-in-out !important;
+}
+
+#nav-bar:focus-within,
+#nav-bar:has(#urlbar[focused="true"]),
+#nav-bar:has(#urlbar[open]),
+#nav-bar:has(toolbarbutton[open="true"]) {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* The expanded URL bar lives in the top layer and ignores the nav-bar's
+   opacity, so hide it directly unless it is focused or showing results. */
+#urlbar:not([focused="true"]):not([open]) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#urlbar {
+  transition: opacity 120ms ease-in-out !important;
+}
+
+/* Keep the toolbar buttons laid out and above the page when shown */
+#nav-bar-customization-target {
+  align-items: center !important;
+}

@@ -7,7 +7,7 @@
 
 // Document layout and typography.
 #let question(body) = block(above: 0pt, below: 5pt, sticky: true)[
-  #text(size: 9pt, weight: "semibold", fill: rgb("354657"))[#body]
+  #text(size: 11pt, weight: "semibold", fill: rgb("354657"))[#body]
 ]
 #set document(title: title, author: author)
 #set page(
@@ -17,7 +17,7 @@
   footer: context align(center, text(size: 8pt, fill: rgb("64748b"))[#counter(page).display("1")]),
 )
 #set text(font: "Libertinus Serif", size: 10pt, fill: rgb("202833"))
-#set par(leading: 0.5em, spacing: 0.65em)
+#set par(leading: 0.5em, spacing: 1em)
 #set enum(numbering: "(a.i)", full: false, indent: 0pt, body-indent: 1.5em, spacing: 0.8em)
 #set list(indent: 0pt, body-indent: 1.2em)
 #set heading(numbering: none)

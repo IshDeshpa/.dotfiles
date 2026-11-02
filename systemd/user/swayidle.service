@@ -5,8 +5,8 @@ Requisite=graphical-session.target
 
 [Service]
 ExecStart=/usr/bin/swayidle -w timeout 240 'swaylock --clock --indicator --screenshots --effect-scale 0.4 --effect-vignette 0.2:0.5 --effect-blur 4x2' \
-timeout 360 'swaymsg "output * dpms off"' \
-	resume 'swaymsg "output * dpms on"' \
+timeout 360 'niri msg action power-off-monitors' \
+	resume 'niri msg action power-on-monitors' \
 idlehint 600 \
-before-sleep 'swaylock -f -c 000000'
+before-sleep 'swaylock -f --image /home/ishdeshpa/.dotfiles/dark-cat-rosewater.png --scaling fill'
 Restart=on-failure

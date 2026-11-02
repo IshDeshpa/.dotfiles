@@ -8,6 +8,14 @@ mkdir -p "$DEST"
 sudo systemctl enable ly.service
 sudo systemctl enable NetworkManager.service
 
+# Remove links to retired repo directories so they do not dangle in ~/.config.
+for retired in spotifast; do
+    target="$DEST/$retired"
+    if [ -L "$target" ] && [[ "$(readlink "$target")" == "$REPO_ROOT"/* ]]; then
+        rm "$target" && echo "Removed retired link $target"
+    fi
+done
+
 for dir in "$REPO_ROOT"/*; do
     [ -d "$dir" ] || continue
 

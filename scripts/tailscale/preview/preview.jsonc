@@ -1,0 +1,105 @@
+{
+  "name": "tailscale-spec-preview",
+  "layer": "top",
+  "position": "bottom",
+  "height": 40,
+  "exclusive": false,
+  "modules-center": [
+    "custom/tailscale-stopped",
+    "custom/tailscale-connecting",
+    "custom/tailscale-us",
+    "custom/tailscale-non-us",
+    "custom/tailscale-direct",
+    "custom/tailscale-unverified",
+    "custom/tailscale-error",
+    "custom/tailscale-cycle"
+  ],
+  "custom/tailscale-stopped": {
+    "exec": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py stopped",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "exec-on-event": true,
+    "on-click": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --toggle",
+    "on-click-right": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --menu"
+  },
+  "custom/tailscale-connecting": {
+    "exec": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py connecting",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "exec-on-event": true,
+    "on-click": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --toggle",
+    "on-click-right": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --menu"
+  },
+  "custom/tailscale-us": {
+    "exec": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py us",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "exec-on-event": true,
+    "on-click": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --toggle",
+    "on-click-right": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --menu"
+  },
+  "custom/tailscale-non-us": {
+    "exec": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py non-us",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "exec-on-event": true,
+    "on-click": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --toggle",
+    "on-click-right": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --menu"
+  },
+  "custom/tailscale-direct": {
+    "exec": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py direct",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "exec-on-event": true,
+    "on-click": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --toggle",
+    "on-click-right": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --menu"
+  },
+  "custom/tailscale-unverified": {
+    "exec": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py unverified",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "exec-on-event": true,
+    "on-click": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --toggle",
+    "on-click-right": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --menu"
+  },
+  "custom/tailscale-error": {
+    "exec": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py error",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "exec-on-event": true,
+    "on-click": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --toggle",
+    "on-click-right": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --menu"
+  },
+  "custom/tailscale-cycle": {
+    "exec": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py cycle",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 9,
+    "format": "{}",
+    "tooltip": false,
+    "exec-on-event": true,
+    "on-click": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --toggle",
+    "on-click-right": "python3 /home/ishdeshpa/.dotfiles/scripts/tailscale/preview/fixture.py --menu"
+  }
+}

@@ -212,3 +212,26 @@ tooltip label {
     min-width: 24px;
     padding: 0 6px;
 }
+
+#custom-tailscale.us {
+    color: #89b4fa;
+}
+
+#custom-tailscale.non-us {
+    color: #a6e3a1;
+}
+
+#custom-tailscale.failed,
+#custom-tailscale.error,
+#custom-tailscale.stopped {
+    color: #f38ba8;
+}
+
+#custom-tailscale.connecting,
+#custom-tailscale.unverified {
+    color: #f9e2af;
+}
+
+#custom-tailscale.direct {
+    color: #cdd6f4;
+}

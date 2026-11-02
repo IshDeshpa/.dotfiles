@@ -140,21 +140,17 @@
     "on-click": "~/.dotfiles/scripts/record-screen.sh",
     "tooltip": false,
   },
-  "custom/tailscale" : {
-    "exec": "/home/ishdeshpa/.dotfiles/scripts/waybar-tailscale.sh --status",
-    "on-click": "sh -c '/home/ishdeshpa/.dotfiles/scripts/waybar-tailscale.sh --random >/dev/null 2>&1 &'",
-    "on-click-right": "/home/ishdeshpa/.dotfiles/scripts/waybar-tailscale.sh --menu",
+  // Text and state classes verified with fixtures on Waybar 0.15.0.
+  "custom/tailscale": {
+    "exec": "/home/ishdeshpa/.dotfiles/scripts/tailscale/waybar-tailscale.sh --status",
+    "on-click": "/home/ishdeshpa/.dotfiles/scripts/tailscale/waybar-tailscale.sh --toggle",
+    "on-click-right": "/home/ishdeshpa/.dotfiles/scripts/tailscale/waybar-tailscale.sh --menu",
     "exec-on-event": true,
     "signal": 9,
-    "format": "{icon}",
-    "format-icons": {
-      "connected": "󰒄",
-      "stopped": "󰒆",
-      "connecting": "󰔟"
-    },
-    "tooltip": true,
+    "format": "{}",
+    "tooltip": false,
     "return-type": "json",
-    "interval": 3,
+    "interval": 5,
   },
   "custom/weather": {
     "format": "{}°",

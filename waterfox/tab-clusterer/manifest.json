@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Clusterer",
+  "version": "0.2.0",
+  "description": "Groups tabs by topic using embeddings from a local GPU-backed model server.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tab-clusterer@local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "cluster.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Organize tabs",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "commands": {
+    "organize-tabs": {
+      "suggested_key": {
+        "default": "Ctrl+Alt+O"
+      },
+      "description": "Organize tabs"
+    },
+    "quick-switch": {
+      "suggested_key": {
+        "default": "Ctrl+Alt+S"
+      },
+      "description": "Quick tab switcher"
+    }
+  }
+}

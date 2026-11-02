@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 460px; font: 13px sans-serif; margin: 10px; }
+  label { display: block; margin-top: 6px; }
+  input, select { width: 100%; box-sizing: border-box; }
+  #q { padding: 7px 8px; font-size: 15px; }
+  #list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 300px; overflow-y: auto; }
+  #list li { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 4px; cursor: pointer; }
+  #list li.sel { background: Highlight; color: HighlightText; }
+  #list img { width: 16px; height: 16px; flex: none; }
+  #list .title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #list .host { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .65; font-size: 12px; }
+  hr { margin: 10px 0 0; opacity: .3; }
+  button { margin-top: 10px; width: 100%; padding: 6px; }
+  #out { margin-top: 8px; white-space: pre-wrap; }
+</style>
+<input id="q" placeholder="Switch to tab..." autocomplete="off" spellcheck="false">
+<ul id="list"></ul>
+<hr>
+<label>Groups (optional, comma-separated; blank = figure them out automatically)
+  <input id="groups" placeholder="e.g. School, Work, Shopping, Entertainment"></label>
+<button id="go">Organize tabs</button>
+<div id="out"></div>
+<details>
+  <summary>Settings</summary>
+  <label>API
+    <select id="api"><option value="ollama">Ollama (/api/embed)</option><option value="openai">OpenAI-compatible (/v1/embeddings)</option></select>
+  </label>
+  <label>Endpoint <input id="endpoint"></label>
+  <label>Model <input id="model" list="models"></label>
+  <datalist id="models"><option value="qwen3-embedding:0.6b"><option value="embeddinggemma"><option value="nomic-embed-text"></datalist>
+  <label>Mode
+    <select id="mode"><option value="auto">Auto (Tree Style Tab, else Waterfox tree)</option><option value="waterfox">Waterfox built-in tree tabs</option><option value="tst">Tree Style Tab</option><option value="groups">Native tab groups only</option></select>
+  </label>
+  <label>Thresholds, coarse to fine (up to 3, comma-separated, 0-1; blank = model default)<input id="thresholds" placeholder="auto"></label>
+  <label><input id="groupRoots" type="checkbox" style="width:auto"> Put each tree in a tab group named for its topic</label>
+  <label><input id="content" type="checkbox" style="width:auto"> Embed page content (description, headings), not just titles</label>
+  <label>Min group size <input id="minSize" type="number" min="2"></label>
+</details>
+<script src="fuzzy.js"></script>
+<script src="switch.js"></script>
+<script src="popup.js"></script>

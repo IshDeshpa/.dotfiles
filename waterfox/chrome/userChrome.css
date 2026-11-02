@@ -54,32 +54,22 @@
   display: none !important;
 }
 
-/* Auto-hide navigation bar: the whole nav-bar (URL bar, downloads,
-   extensions, etc.) is invisible until the URL bar is focused (Ctrl+L,
-   click, new tab) or a popup from one of its buttons is open. */
+/* Auto-hide the nav bar (URL bar, downloads, extensions, ...) until the URL
+   bar is focused or one of its buttons has a popup open. */
 #navigator-toolbox {
-  position: relative !important;
-  z-index: 100 !important;
   overflow: visible !important;
   contain: none !important;
 }
 
-/* Out of the layout flow so it takes no space, but still focusable */
 #nav-bar {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
-
   height: 40px !important;
-  min-height: 40px !important;
-  overflow: visible !important;
-  align-items: center !important;
   z-index: 1000 !important;
-
   opacity: 0 !important;
   pointer-events: none !important;
-
   background: var(--toolbar-bgcolor, #1e1e2e) !important;
   transition: opacity 120ms ease-in-out !important;
 }
@@ -92,18 +82,8 @@
   pointer-events: auto !important;
 }
 
-/* The expanded URL bar lives in the top layer and ignores the nav-bar's
-   opacity, so hide it directly unless it is focused or showing results. */
+/* The expanded URL bar sits in the top layer and ignores the nav bar's opacity */
 #urlbar:not([focused="true"]):not([open]) {
   opacity: 0 !important;
   pointer-events: none !important;
-}
-
-#urlbar {
-  transition: opacity 120ms ease-in-out !important;
-}
-
-/* Keep the toolbar buttons laid out and above the page when shown */
-#nav-bar-customization-target {
-  align-items: center !important;
 }

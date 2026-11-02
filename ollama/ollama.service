@@ -1,0 +1,24 @@
+[Unit]
+Description=Ollama backend (started on demand by ollama-proxy)
+# Stop as soon as ollama-proxy.service (the only thing that pulls us in) goes away.
+StopWhenUnneeded=yes
+
+[Service]
+ExecStart=/usr/bin/ollama serve
+# Private port: clients talk to the socket-activated proxy on :11434 instead.
+Environment=OLLAMA_HOST=127.0.0.1:11435
+# Allow requests from browser extensions (Firefox/Waterfox use moz-extension://<uuid>)
+Environment=OLLAMA_ORIGINS=moz-extension://*
+# Models are big and / is nearly full: keep them on /mnt.
+Environment=OLLAMA_MODELS=/mnt/ollama/models
+# AMD 780M iGPU: use the Vulkan backend
+Environment=OLLAMA_VULKAN=1
+# The whole process exits when idle, so there's no point keeping models resident longer than this.
+Environment=OLLAMA_KEEP_ALIVE=1m
+# Don't report "started" until the API answers, so the proxy never connects to a closed port.
+ExecStartPost=/usr/bin/bash -c 'for i in $(seq 150); do curl -sf http://127.0.0.1:11435/api/version >/dev/null && exit 0; sleep 0.2; done; exit 1'
+TimeoutStartSec=60
+Restart=on-failure
+RestartSec=3
+
+# No [Install]: this unit is only ever started via ollama-proxy.service.

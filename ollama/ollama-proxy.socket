@@ -1,0 +1,8 @@
+[Unit]
+Description=Ollama API socket (starts Ollama on first connection)
+
+[Socket]
+ListenStream=127.0.0.1:11434
+
+[Install]
+WantedBy=sockets.target

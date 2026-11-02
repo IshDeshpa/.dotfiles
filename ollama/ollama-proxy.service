@@ -1,0 +1,8 @@
+[Unit]
+Description=Ollama on-demand proxy (stops Ollama after it has been idle)
+Requires=ollama.service ollama-proxy.socket
+After=ollama.service ollama-proxy.socket
+
+[Service]
+# Exits after 5 idle minutes; StopWhenUnneeded then stops ollama.service and frees the GPU.
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=5min 127.0.0.1:11435

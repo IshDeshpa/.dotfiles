@@ -116,6 +116,7 @@ ripgrep
 rsync
 rustup
 saleae-logic2
+satty
 sl
 slack-electron
 spotify

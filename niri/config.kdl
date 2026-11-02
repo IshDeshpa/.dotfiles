@@ -3,10 +3,11 @@
 // Check the wiki for a full description of the configuration:
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Overview
 
-spawn-at-startup "xwayland-satellite"
 spawn-sh-at-startup "swaybg -i /home/ishdeshpa/.dotfiles/dark-cat-rosewater.png"
 spawn-sh-at-startup "/home/ishdeshpa/.dotfiles/waybar/waybar_timer serve"
+spawn-at-startup "niri-float-sticky" "-disable-auto-stick"
 
+spawn-sh-at-startup "/home/ishdeshpa/.dotfiles/niri/ws-autoreset.sh"
 workspace "control-deck"
 window-rule {
     match at-startup=true app-id="spotify"
@@ -409,10 +410,12 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T { spawn "kitty"; }
     Mod+Space { spawn "fuzzel"; }
+    Mod+N { spawn-sh "niri msg -j workspaces | jq -e '.[]|select(.is_focused and .active_window_id!=null)' >/dev/null && fuzzel --dmenu --lines 0 -p 'workspace: ' </dev/null | xargs -r -d '\\n' niri msg action set-workspace-name"; }
     Mod+Alt+L { spawn "swaylock" "--clock" "--indicator" "--screenshots" "--effect-scale" "0.4" "--effect-vignette" "0.2:0.5" "--effect-blur" "4x2"; }
     Mod+Alt+F { spawn "waterfox"; }
     Mod+Alt+M { spawn-sh "/home/ishdeshpa/.dotfiles/niri/open.sh spotifast"; }
     Mod+Print {spawn-sh "/home/ishdeshpa/.dotfiles/scripts/record-screen.sh"; }
+    Mod+Shift+Print { spawn-sh "geometry=$(slurp) && grim -g \"$geometry\" -t ppm - | satty --filename - --copy-command wl-copy --early-exit"; }
     Mod+P repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }
 
     // You can also use a shell. Do this if you need pipes, multiple commands, etc.
@@ -616,6 +619,7 @@ binds {
     // Move the focused window between the floating and the tiling layout.
     Mod+V       { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+G       { spawn "niri-float-sticky" "-ipc" "toggle_sticky"; }
 
     // Toggle tabbed column display mode.
     // Windows in this column will appear as vertical tabs,

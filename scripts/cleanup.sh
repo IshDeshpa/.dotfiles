@@ -121,6 +121,25 @@ run_step 'Emptying trashed files' clear_directory "$trash_dir/files"
 run_step 'Removing stale trash metadata' clear_directory "$trash_dir/info"
 run_step 'Removing stale trash staging data' clear_directory "$trash_dir/expunged"
 
+# Developer tool caches: everything here is re-downloaded on demand.
+run_step 'Clearing the Dart/Flutter pub cache' clear_directory "$HOME/.pub-cache"
+run_step 'Clearing the Cargo registry download cache' clear_directory "$HOME/.cargo/registry/cache"
+run_step 'Clearing extracted Cargo registry sources' clear_directory "$HOME/.cargo/registry/src"
+run_step 'Clearing the yarn cache' clear_directory "$HOME/.yarn/berry/cache"
+
+if command -v npm >/dev/null 2>&1; then
+    run_step 'Clearing the npm cache' npm cache clean --force
+fi
+
+if command -v pnpm >/dev/null 2>&1; then
+    run_step 'Pruning unreferenced pnpm store packages' pnpm store prune
+fi
+
+if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+    run_step 'Removing dangling Docker images' docker image prune --force
+    run_step 'Clearing the Docker build cache' docker builder prune --force
+fi
+
 if command -v flatpak >/dev/null 2>&1; then
     run_step 'Removing unused per-user Flatpak runtimes' \
         flatpak uninstall --unused --user --assumeyes --noninteractive

@@ -1,15 +1,15 @@
 # Dotfiles and setup ideas
 
-Tailored to this Arch + Niri + Waybar + Kitty + Bash + Neovim setup on
+Tailored to this Arch + Niri + Waybar + Kitty + Fish + Neovim setup on
 2026-08-11.
 
 ## My recommended order
 
 | Priority | Addition | Effort | Why it fits this setup |
 |---|---|---:|---|
-| 1 | Repair the Niri session plumbing | 20 min | There are a few real Sway-era leftovers and broken links now. |
+| 1 | Repair the Niri session plumbing — done | 20 min | Replaced the remaining Sway command and removed obsolete Xwayland startup. |
 | 2 | Add `cliphist` + Fuzzel clipboard history | 15 min | This is the biggest missing everyday Wayland feature. |
-| 3 | Turn on the already-installed `fzf` Bash integration | 5 min | Better history, file insertion, and directory jumping for almost no config. |
+| 3 | Turn on the already-installed `fzf` Fish integration — done | 5 min | Better history, file insertion, and directory jumping for almost no config. |
 | 4 | Add Satty screenshot annotation | 20 min | The current recording/screenshot setup already has `grim` and `slurp`. |
 | 5 | Add a dotfiles health-check command | 30 min | This repo has enough moving parts that automated validation will pay off. |
 | 6 | Add Restic backups and a user timer | 45 min | Dotfiles are reproducible; personal data still needs actual backups. |
@@ -20,56 +20,26 @@ Tailored to this Arch + Niri + Waybar + Kitty + Bash + Neovim setup on
 These are not glamorous, but they remove several sharp edges before adding more
 features.
 
-### 1. Add a Polkit authentication agent
+### 1. Polkit authentication agent — configured
 
-No graphical Polkit agent is currently running. NetworkManager permits normal
-network control, but system-wide profile changes still require authentication.
-The same issue will affect other desktop tools that request elevated privileges.
+`hyprpolkitagent` is installed and included in the package manifests. Its user
+service is linked from `systemd/user/graphical-session.target.wants/`, matching
+the unit's `WantedBy=graphical-session.target` and `PartOf=graphical-session.target`
+settings. The agent is therefore started and stopped with the graphical
+session, including Niri.
 
-`hyprpolkitagent` is in the Arch repositories and ships a systemd user unit. It
-works outside Hyprland despite the name; its [official usage
-page](https://wiki.hypr.land/Hypr-Ecosystem/hyprpolkitagent/) explicitly allows
-starting it from other environments.
+### 2. Repair the idle service — done
 
-```bash
-yay -S --needed hyprpolkitagent
-systemctl --user add-wants niri.service hyprpolkitagent.service
-```
+`systemd/user/swayidle.service` now uses Niri IPC to power monitors off and on.
+Its Niri wants link is relative, so it resolves within the repository without
+depending on a home-directory path.
 
-This belongs beside the existing Mako, Waybar, and Swayidle units in
-`systemd/user/niri.service.wants/`.
+### 3. Remove old manual Xwayland startup — done
 
-### 2. Repair the idle service
-
-`systemd/user/swayidle.service` still calls `swaymsg`, which cannot control
-Niri. Replace the DPMS commands with Niri IPC:
-
-```text
-timeout 360 'niri msg action power-off-monitors'
-resume 'niri msg action power-on-monitors'
-```
-
-Also repair this broken symlink (it is missing `/.` between the username and
-`dotfiles`):
-
-```text
-systemd/user/niri.service.wants/swayidle.service
-  -> /home/ishdeshpa.dotfiles/systemd/user/swayidle.service
-```
-
-Prefer a relative link so the repository is less tied to one home directory:
-
-```bash
-ln -s ../swayidle.service systemd/user/niri.service.wants/swayidle.service
-```
-
-### 3. Remove old manual Xwayland startup
-
-`niri/config.kdl` manually starts `xwayland-satellite`, but recent Niri versions
-integrate it and launch it on demand. This machine has Niri 26.04 and
-`xwayland-satellite-git` 0.8.1, so the old `spawn-at-startup` line should no
-longer be needed. See the [Niri 25.08 integration
-notes](https://github.com/YaLTeR/niri/discussions/2317).
+Removed the manual `xwayland-satellite` startup from `niri/config.kdl`. Niri
+26.04 integrates with `xwayland-satellite` and starts it on demand when an X11
+client connects. See the [Niri 25.08 integration
+notes](https://github.com/niri-wm/niri/discussions/2317).
 
 ### 4. Fix two small configuration mismatches
 
@@ -140,11 +110,11 @@ wipe action and consider excluding sensitive workflows.
 
 ### 2. Activate the `fzf` features already installed
 
-`fzf` 0.74.2 is installed but its Bash integration is not loaded. Add this near
-the end of `.bashrc`:
+`fzf` is installed but its Fish integration is not loaded. Add this to the
+interactive section of `fish/config.fish`:
 
-```bash
-eval "$(fzf --bash)"
+```fish
+fzf --fish | source
 ```
 
 That gives:
@@ -153,16 +123,21 @@ That gives:
 - `Ctrl+T`: insert files/directories into the current command;
 - `Alt+C`: fuzzy `cd`.
 
-Use the already-installed `fd` and `bat` for faster search and previews:
+Fish's fuzzy completion is also available on `Shift+Tab`; ordinary `Tab`
+continues to use Fish's native completion behavior.
 
-```bash
-export FZF_CTRL_T_OPTS="--walker-skip .git,node_modules,target --preview 'bat -n --color=always {}'"
+Use the already-installed `fd` and `bat` for faster search and previews. Fish
+syntax for the preview option is:
+
+```fish
+set -gx FZF_CTRL_T_OPTS "--walker-skip .git,node_modules,target --preview 'bat -n --color=always {}'"
 ```
 
 The options and bindings are documented in the [official fzf
-README](https://github.com/junegunn/fzf).
+README](https://github.com/junegunn/fzf). The integration supports Fish key
+bindings and completion; completion uses Fish's native candidate list.
 
-### 3. Screenshot annotation with Satty
+### 3. Screenshot annotation with Satty — configured
 
 Satty adds arrows, blur, highlighting, cropping, text, and clipboard output.
 `grim` and `slurp` are already installed, so this fills the one missing piece.
@@ -242,10 +217,10 @@ run = "pytest"
 run = "arm-none-eabi-gdb build/firmware.elf"
 ```
 
-Then `.bashrc` only needs:
+Then `fish/config.fish` only needs:
 
-```bash
-eval "$(mise activate bash)"
+```fish
+mise activate fish | source
 ```
 
 ### 2. An embedded-development tmux launcher
@@ -280,8 +255,9 @@ until the workflow feels natural.
 ### 4. Terminal file navigation
 
 `yazi` fits Kitty especially well because it supports image previews and a shell
-wrapper that can change the parent shell's directory. A small `y()` Bash function
-is more useful than aliasing `cd` further. Pair it with:
+wrapper that can change the parent shell's directory. Add Yazi's Fish `y`
+function to `fish/config.fish` so it can change the current directory on exit.
+Pair it with:
 
 - `btop` for system monitoring;
 - `dust` for directory-size exploration;
@@ -361,6 +337,11 @@ Also verify:
 Run it locally before commits and in GitHub Actions. This would have caught the
 broken Swayidle link, missing `config-ln.sh`, and missing `volume.sh` immediately.
 
+Keep the shell check targeted at Bash scripts: the repository's automation
+scripts use Bash explicitly, while Fish is the interactive shell. Add a Fish
+syntax check for `fish/config.fish` if the local Fish version provides
+`fish --no-execute`.
+
 ## Configuration-structure improvements
 
 ### 1. Stop linking every top-level directory into `~/.config`
@@ -373,8 +354,10 @@ future documentation. Replace it with an explicit manifest:
 configs=(fastfetch fuzzel kitty mako niri nvim swaylock waybar)
 ```
 
-Handle `.bashrc`, Starship, tmux, and systemd units explicitly. Explicit lists
-are less magical and much safer during bootstrap.
+Link `fish/config.fish` to `~/.config/fish/config.fish` and handle Starship,
+tmux, and systemd units explicitly. Remove the old `.bashrc` link from the
+bootstrap path unless Bash startup configuration is intentionally retained.
+Explicit lists are less magical and much safer during bootstrap.
 
 ### 2. Use relative paths or `$HOME` consistently
 
@@ -418,7 +401,7 @@ waybar/
 1. Fix Polkit, Swayidle, the broken symlink, Waybar height, and the stale
    bootstrap script reference.
 2. Add `cliphist`, the Fuzzel picker, and a wipe binding.
-3. Enable `fzf --bash` with `bat` previews.
+3. Enable `fzf --fish` with `bat` previews.
 4. Add Satty on `Mod+Shift+Print`.
 5. Create `scripts/check.sh` and make it pass on the current repository.
 6. Commit that stable baseline before starting Restic or `mise` migration.
@@ -428,6 +411,15 @@ the current setup.
 
 ## Follow-up audit: Arch config links and paths
 
+- Complete the Fish migration in bootstrap: `scripts/config.sh` currently
+  links `.bashrc`, and `scripts/install.sh` creates users with `/bin/bash` as
+  their login shell. Make the login shell choice deliberate and ensure Fish is
+  installed before setting it as the default.
+- Waybar's NetworkManager and Bluetooth actions still launch `bash -ic` and
+  call `nm`/`bt`, which are interactive Fish aliases. Launch Fish for those
+  actions or use the underlying `nmtui`/`bluetui` commands directly.
+- Keep Bash shebangs for automation scripts that use Bash features; the move to
+  Fish applies to interactive startup and shell functions, not those scripts.
 - Replace the wildcard directory loop in `scripts/config.sh` with an explicit
   Arch config manifest. It currently links every top-level directory, including
   `scripts` and other non-config content.

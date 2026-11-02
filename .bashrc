@@ -30,6 +30,7 @@ alias pptpdf='soffice --headless --convert-to pdf'
 alias icat='kitten icat'
 alias cleanup='~/.dotfiles/scripts/cleanup.sh'
 alias update='~/.dotfiles/scripts/update.sh'
+alias dotfiles-check='~/.dotfiles/scripts/health-check.sh'
 alias dmesg='sudo dmesg --decode --nopager --color --ctime'
 
 eval "$(starship init bash)"

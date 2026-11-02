@@ -17,6 +17,9 @@ fish_add_path \
     "$PINTOS/utils"
 
 if status is-interactive
+    set -gx FZF_CTRL_T_OPTS "--walker-skip .git,node_modules,target --preview 'bat -n --color=always {}'"
+    fzf --fish | source
+
     alias vi nvim
     alias vim nvim
     alias vih 'obsidian ~/mnt/vault/home.md'
@@ -28,6 +31,7 @@ if status is-interactive
     alias icat 'kitten icat'
     alias cleanup '~/.dotfiles/scripts/cleanup.sh'
     alias update '~/.dotfiles/scripts/update.sh'
+    alias dotfiles-check '~/.dotfiles/scripts/health-check.sh'
     alias dmesg 'sudo dmesg --decode --nopager --color --ctime'
     alias ff 'fastfetch --logo /home/ishdeshpa/.dotfiles/archppuccin.png --logo-width 30 --logo-height 15'
 

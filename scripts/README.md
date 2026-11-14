@@ -11,16 +11,28 @@ dotfiles-check --packages full --strict
 
 The command checks Bash/POSIX shell and Fish syntax, validates the Niri config,
 compares installed links against `config.sh`, finds broken systemd links, and
-reports failed user services. It does not source configs, install packages,
-change links, start services, or require sudo. Service queries time out after
-10 seconds. Vendored tmux plugins are excluded from syntax checks.
+reports failed user services. It also checks hardware: battery presence and
+wear, temperatures against their critical limits, fan stalls, NVMe controller
+state and SMART health, PCI devices missing a driver, PCI error counters,
+read-only disks, radio blocks, Bluetooth power, audio outputs, and kernel log
+hardware errors for the current boot. It does not source configs, install
+packages, change links, or start services. The two root-only checks (NVMe
+SMART and the kernel log) run through `sudo -n`, so they never prompt. Run
+`sudo -v` first to cache credentials; without cached credentials they warn
+instead of failing. Service
+queries time out after 10 seconds. Vendored tmux plugins are excluded from
+syntax checks.
 
 Use `--repo-only` for syntax checks on an uninstalled checkout. Missing optional
 validators produce warnings. The normal check uses `~/.config`, matching the
 installer, and warns when `XDG_CONFIG_HOME` differs. Missing links and existing
 non-symlink configs are warnings; broken or misdirected links are failures.
+Directories that are not linked whole into `~/.config` (`ly`, `ollama`,
+`packages`, `scripts`, `waterfox`, `fish`, `kitty`, `nirinit`, `systemd`) are
+exempt from the missing and non-symlink warnings; their links are still checked
+when present.
 
-Package checks are opt-in: `--packages server|minimal|base|full` compares the
+Package checks are opt-in: `--packages server|full` compares the
 chosen list against the local pacman database and warns about missing packages.
 An inaccessible user service manager also produces a warning.
 

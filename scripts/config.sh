@@ -22,6 +22,13 @@ for dir in "$REPO_ROOT"/*; do
     name="$(basename "$dir")"
     target="$DEST/$name"
 
+    # Not config read from ~/.config: ly reads /etc/ly, ollama and waterfox
+    # link their own files, and packages and scripts are not config.
+    # Keep in sync with scripts/health-check.sh.
+    case "$name" in
+        ly|ollama|packages|scripts|themes|waterfox) continue ;;
+    esac
+
     # Never nest links inside an existing directory or directory symlink.
     if [ -e "$target" ] && [ ! -L "$target" ]; then
         echo "Skipped $name: $target already exists and is not a symlink" >&2

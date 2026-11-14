@@ -1,0 +1,13 @@
+[Unit]
+Description=Store text clipboard history with cliphist
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=/usr/bin/wl-paste --type text --watch /usr/bin/cliphist store
+Slice=session.slice
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

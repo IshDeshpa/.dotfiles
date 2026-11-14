@@ -13,7 +13,9 @@
     "tabs",
     "tabGroups",
     "storage",
-    "scripting"
+    "scripting",
+    "menus",
+    "clipboardWrite"
   ],
   "host_permissions": [
     "http://localhost/*",

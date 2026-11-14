@@ -421,6 +421,10 @@ binds {
     Mod+N { spawn-sh "niri msg -j workspaces | jq -e '.[]|select(.is_focused and .active_window_id!=null)' >/dev/null && fuzzel --dmenu --lines 0 -p 'workspace: ' </dev/null | xargs -r -d '\\n' niri msg action set-workspace-name"; }
     Mod+Alt+L { spawn "swaylock" "--clock" "--indicator" "--screenshots" "--effect-scale" "0.4" "--effect-vignette" "0.2:0.5" "--effect-blur" "4x2"; }
     Mod+Alt+F { spawn "waterfox"; }
+    // Clipboard history (cliphist): pick, delete an entry, or wipe everything.
+    Mod+Alt+V { spawn "/home/ishdeshpa/.dotfiles/scripts/menu-clipboard.sh" "pick"; }
+    Mod+Alt+Shift+V { spawn "/home/ishdeshpa/.dotfiles/scripts/menu-clipboard.sh" "delete"; }
+    Mod+Alt+Ctrl+V { spawn "/home/ishdeshpa/.dotfiles/scripts/menu-clipboard.sh" "wipe"; }
     Mod+Alt+M { spawn-sh "/home/ishdeshpa/.dotfiles/niri/open.sh spotifast"; }
     // Themes: Left/Right step through the accent colors.
     Mod+Alt+Left { spawn "python3" "/home/ishdeshpa/.dotfiles/scripts/cycle-theme.py" "color" "prev"; }
@@ -449,6 +453,7 @@ binds {
     XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
 
     Mod+Q { close-window; }
+    Mod+Shift+Q repeat=false { spawn "bash" "/home/ishdeshpa/.dotfiles/niri/close-workspace.sh"; }
 
     Mod+Left  { focus-column-left; }
     Mod+Down  { focus-window-down; }

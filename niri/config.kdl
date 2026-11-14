@@ -3,7 +3,7 @@
 // Check the wiki for a full description of the configuration:
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Overview
 
-spawn-sh-at-startup "swaybg -i /home/ishdeshpa/.dotfiles/dark-cat-rosewater.png"
+spawn-at-startup "python3" "/home/ishdeshpa/.dotfiles/scripts/cycle-theme.py" "restore"
 spawn-sh-at-startup "/home/ishdeshpa/.dotfiles/waybar/waybar_timer serve"
 spawn-at-startup "niri-float-sticky" "-disable-auto-stick"
 
@@ -422,6 +422,9 @@ binds {
     Mod+Alt+L { spawn "swaylock" "--clock" "--indicator" "--screenshots" "--effect-scale" "0.4" "--effect-vignette" "0.2:0.5" "--effect-blur" "4x2"; }
     Mod+Alt+F { spawn "waterfox"; }
     Mod+Alt+M { spawn-sh "/home/ishdeshpa/.dotfiles/niri/open.sh spotifast"; }
+    // Themes: Left/Right step through the accent colors.
+    Mod+Alt+Left { spawn "python3" "/home/ishdeshpa/.dotfiles/scripts/cycle-theme.py" "color" "prev"; }
+    Mod+Alt+Right { spawn "python3" "/home/ishdeshpa/.dotfiles/scripts/cycle-theme.py" "color" "next"; }
     Mod+Print {spawn-sh "/home/ishdeshpa/.dotfiles/scripts/record-screen.sh"; }
     Mod+Shift+Print { spawn-sh "geometry=$(slurp) && grim -g \"$geometry\" -t ppm - | satty --filename - --copy-command wl-copy --early-exit"; }
     Mod+P repeat=false { spawn-sh "wl-mirror $(niri msg --json focused-output | jq -r .name)"; }

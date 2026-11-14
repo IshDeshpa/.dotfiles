@@ -1,0 +1,256 @@
+{
+    "packages": [
+        {
+            "current_version": "0.9.0",
+            "install_timestamp": 1789967097,
+            "package": {
+                "author": {
+                    "contact": {
+                        "web": "https://github.com/hulryung/kicad-lcsc-manager"
+                    },
+                    "name": "hulryung"
+                },
+                "description": "Import components from LCSC/EasyEDA with symbols, footprints, and 3D models",
+                "description_full": "A KiCad plugin that allows you to search and import electronic components from LCSC/EasyEDA and JLCPCB directly into your KiCad projects. Features include automatic download of symbols, footprints, and 3D models (both WRL and STEP formats), integration with JLCPCB API for real-time stock and pricing information, and seamless addition to project-specific libraries.",
+                "identifier": "com.github.hulryung.kicad-lcsc-manager",
+                "license": "MIT",
+                "maintainer": {
+                    "contact": {
+                        "web": "https://github.com/hulryung/kicad-lcsc-manager"
+                    },
+                    "name": "hulryung"
+                },
+                "name": "LCSC Manager",
+                "resources": {
+                    "homepage": "https://github.com/hulryung/kicad-lcsc-manager",
+                    "repository": "https://github.com/hulryung/kicad-lcsc-manager"
+                },
+                "type": "plugin",
+                "versions": [
+                    {
+                        "download_sha256": "5cfe759772b3a6dfb1cae36710fb226d29cc6f890d27315860ea609e4e26f635",
+                        "download_size": 586330,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.9.0/kicad-lcsc-manager-1.9.0-ipc.zip",
+                        "install_size": 1884299,
+                        "kicad_version": "10.99",
+                        "runtime": "ipc",
+                        "status": "stable",
+                        "version": "1.9.0"
+                    },
+                    {
+                        "download_sha256": "74bd18b376effa04d16802343e8f524c2f34b222b14a4682af82a4df787fcbed",
+                        "download_size": 585509,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.9.0/kicad-lcsc-manager-0.9.0.zip",
+                        "install_size": 1883172,
+                        "kicad_version": "9.0",
+                        "kicad_version_max": "10.99",
+                        "runtime": "swig",
+                        "status": "stable",
+                        "version": "0.9.0"
+                    },
+                    {
+                        "download_sha256": "c1bad28304d57aee52e4031e76a9e33e016faf16fd517a570d2c7d1f26020712",
+                        "download_size": 587771,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.8.1/kicad-lcsc-manager-0.8.1.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.8.1"
+                    },
+                    {
+                        "download_sha256": "b5d75e0983f228b9e91780582cd282342d3f5cd764fac05d0561aabe1ce0bc06",
+                        "download_size": 586545,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.8.0/kicad-lcsc-manager-0.8.0.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.8.0"
+                    },
+                    {
+                        "download_sha256": "9e1f5c47fab7953ced923f95d383db52f399238c139bfaaa5c395d3cf71d9ba5",
+                        "download_size": 579914,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.7.2/kicad-lcsc-manager-0.7.2.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.7.2"
+                    },
+                    {
+                        "download_sha256": "a34ea340bece6c6c107fa357cefb2f4f44da411b87cde95f61956f2ec0505878",
+                        "download_size": 577743,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.7.1/kicad-lcsc-manager-0.7.1.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.7.1"
+                    },
+                    {
+                        "download_sha256": "774cac01ad2a805cef6617ddc6ca01029a22b5e2822a2a33e73d4c71049c9c0b",
+                        "download_size": 572871,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.7.0/kicad-lcsc-manager-0.7.0.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.7.0"
+                    },
+                    {
+                        "download_sha256": "b92a430bb3d5ae4934a427214000b1d70132813a13ba8a507934fadbd1bb5e8e",
+                        "download_size": 565335,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.6.0/kicad-lcsc-manager-0.6.0.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.6.0"
+                    },
+                    {
+                        "download_sha256": "ed198ae56e2d4086000a16b6ee587ba9f691e713c9db2261cb301993894db07a",
+                        "download_size": 554988,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.5.2/kicad-lcsc-manager-0.5.2.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.5.2"
+                    },
+                    {
+                        "download_sha256": "b067bc967ff33caa2f67e256d26f6de8bf3c1a072faaade6861d02f5ccb60489",
+                        "download_size": 554178,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.5.1/kicad-lcsc-manager-0.5.1.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.5.1"
+                    },
+                    {
+                        "download_sha256": "d2a0c25b907c6eda63f33604067678afb9f41adabf2ab90f19ea131b85a060b2",
+                        "download_size": 550281,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.5.0/kicad-lcsc-manager-0.5.0.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.5.0"
+                    },
+                    {
+                        "download_sha256": "2750b4d439247f38c5f54769d78551c6115b087390b8d2ec0d683f89de301537",
+                        "download_size": 520790,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.4.0/kicad-lcsc-manager-0.4.0.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.4.0"
+                    },
+                    {
+                        "download_sha256": "27c02ecb2b251f023be01bd6b3e0d502758fc00abf943f25393ad2fbe878c6a0",
+                        "download_size": 529744,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.3.0/kicad-lcsc-manager-0.3.0.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.3.0"
+                    },
+                    {
+                        "download_sha256": "9f0c03902f75efe55310202f8c3fd4fff5b6efd580885c97dae175d263bc7a9c",
+                        "download_size": 517667,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.11/kicad-lcsc-manager-0.2.11.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.11"
+                    },
+                    {
+                        "download_sha256": "7d9b766f239b91271865018dbc7230941160bf83307fde6335b10fa5ac15ca5a",
+                        "download_size": 511966,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.10/kicad-lcsc-manager-0.2.10.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.10"
+                    },
+                    {
+                        "download_sha256": "4630d3ae7317368dc03ba7300929f8175427b3565110031d6bfe915fb15d0fbf",
+                        "download_size": 509121,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.9/kicad-lcsc-manager-0.2.9.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.9"
+                    },
+                    {
+                        "download_sha256": "22e33eeda01ef17cdfde40474b23aab6bf8b70e7789cfc7414f41356a1b5d96f",
+                        "download_size": 509077,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.7/kicad-lcsc-manager-0.2.7.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.7"
+                    },
+                    {
+                        "download_sha256": "8e98a0c131b109fdc3ae2c278ad429353f324a61b54925a8b105b31da1a4b8df",
+                        "download_size": 515471,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.6/kicad-lcsc-manager-0.2.6.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.6"
+                    },
+                    {
+                        "download_sha256": "35e5cdbca034f375be2537e32d0b8d003adbbb61eda1dd41b4a3787484655099",
+                        "download_size": 515332,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.5/kicad-lcsc-manager-0.2.5.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.5"
+                    },
+                    {
+                        "download_sha256": "ff3269795e0e981cacc67fb53662c1f118578ab2e55dbe022cd54cd36774625a",
+                        "download_size": 68330,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.4/kicad-lcsc-manager-0.2.4.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.4"
+                    },
+                    {
+                        "download_sha256": "0ae5b88bd2a48d8541c845bf045a1157b67de65a35fc10297196c36329935a6a",
+                        "download_size": 66878,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.2/kicad-lcsc-manager-0.2.2.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.2"
+                    },
+                    {
+                        "download_sha256": "6bf0fb42272f008f0711c1ab862dde6caa6d4b5207c4f9fe17601e1827a56dbc",
+                        "download_size": 66878,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.1/kicad-lcsc-manager-0.2.1.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.1"
+                    },
+                    {
+                        "download_sha256": "62246bcf8c7cabfa7109757dd6e237948c9be8f0f1516ff0c8ad4bec0bc77dfe",
+                        "download_size": 66961,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.2.0/kicad-lcsc-manager-0.2.0.zip",
+                        "install_size": 250000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.2.0"
+                    },
+                    {
+                        "download_sha256": "6c364459af739e4e23794db776db406575b74d5bee91fe9894169db5d32f7573",
+                        "download_size": 53170,
+                        "download_url": "https://github.com/hulryung/kicad-lcsc-manager/releases/download/v0.1.0/kicad-lcsc-manager-0.1.0.zip",
+                        "install_size": 180000,
+                        "kicad_version": "9.0",
+                        "status": "stable",
+                        "version": "0.1.0"
+                    }
+                ]
+            },
+            "pinned": false,
+            "repository_id": "f9e2e99f3caa43fe",
+            "repository_name": "LCSC Manager Repository"
+        }
+    ]
+}

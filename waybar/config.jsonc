@@ -1,7 +1,7 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 20,
+  "height": 29,
   "spacing": 0,
   "modules-left": [
     "niri/workspaces",
@@ -88,10 +88,11 @@
     "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
   },
   "network": {
-    "interval": 1,
+    "interval": 10,
     "format": "{ifname}",
-    "format-wifi": "󰤨  {bandwidthDownBytes} 󰤥  {bandwidthUpBytes}",
-    "format-ethernet": "󰈀 {bandwidthDownBytes} 󰤥 {bandwidthUpBytes}",
+    "format-wifi": "{icon}",
+    "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+    "format-ethernet": "󰈀",
     "format-disconnected": "󰤮",
     "tooltip-format": "{ipaddr}",
     "format-linked": "󰈁 {ifname} (No IP)",
@@ -161,6 +162,7 @@
   },
   "niri/window": {
     "format": "{}",
+    "max-length": 30
   },
   "custom/timer": {
     "exec": "/home/ishdeshpa/.dotfiles/waybar/waybar_timer hook",

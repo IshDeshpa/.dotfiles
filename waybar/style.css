@@ -235,3 +235,14 @@ tooltip label {
 #custom-tailscale.direct {
     color: #cdd6f4;
 }
+
+/* Tighter spacing for the right-hand modules */
+#network,
+#custom-timer,
+#pulseaudio,
+#bluetooth,
+#backlight,
+#battery,
+#tray {
+    padding: 0px 5px;
+}

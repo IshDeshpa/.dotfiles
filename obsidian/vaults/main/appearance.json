@@ -1,0 +1,9 @@
+{
+  "cssTheme": "",
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "palette"
+  ],
+  "interfaceFontFamily": "FiraCode Nerd Font Mono",
+  "textFontFamily": "Helvetica"
+}

@@ -1,0 +1,17 @@
+/*
+!/.gitignore
+!/obsidian.json
+!/vaults/
+/vaults/*
+!/vaults/main/
+/vaults/main/*
+!/vaults/main/app.json
+!/vaults/main/appearance.json
+!/vaults/main/core-plugins.json
+!/vaults/main/community-plugins.json
+!/vaults/main/daily-notes.json
+!/vaults/main/hotkeys.json
+!/vaults/main/graph.json
+!/vaults/main/plugins/
+/vaults/main/plugins/*
+!/vaults/main/plugins/daily-note-carryover/

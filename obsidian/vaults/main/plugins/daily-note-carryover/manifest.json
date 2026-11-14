@@ -1,0 +1,9 @@
+{
+  "id": "daily-note-carryover",
+  "name": "Daily Note Carryover",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Open today's daily note and copy unchecked tasks from the previous daily note.",
+  "author": "Local",
+  "isDesktopOnly": false
+}

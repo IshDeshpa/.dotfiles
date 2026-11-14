@@ -1,0 +1,35 @@
+# Catppuccin Mocha with a red accent family.
+# Accents keep each role's lightness and chroma from mocha; only the hue changes.
+# Neutrals are unchanged from the flavor.
+
+[meta]
+flavor = "mocha"
+theme = "red"
+
+[colors]
+rosewater = "#f5e0dd"
+flamingo = "#f2cdca"
+pink = "#ffc2bb"
+mauve = "#fd9b93"
+red = "#f78d86"
+maroon = "#eca29b"
+peach = "#ffaca4"
+yellow = "#ffd3cd"
+green = "#ffb4ac"
+teal = "#ffbdb6"
+sky = "#ffb8b1"
+sapphire = "#f3a39b"
+blue = "#f2968f"
+lavender = "#f9aca5"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"

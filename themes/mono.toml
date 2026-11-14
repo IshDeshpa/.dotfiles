@@ -1,0 +1,35 @@
+# Catppuccin Mocha with a mono accent family.
+# Accents keep each role's lightness and chroma from mocha; only the hue changes.
+# Black and white: all chroma removed, lightness kept.
+
+[meta]
+flavor = "mocha"
+theme = "mono"
+
+[colors]
+rosewater = "#e5e5e5"
+flamingo = "#d7d7d7"
+pink = "#d4d4d4"
+mauve = "#b9b9b9"
+red = "#afafaf"
+maroon = "#b8b8b8"
+peach = "#c5c5c5"
+yellow = "#e4e4e4"
+green = "#d0d0d0"
+teal = "#d0d0d0"
+sky = "#cccccc"
+sapphire = "#bbbbbb"
+blue = "#b3b3b3"
+lavender = "#c3c3c3"
+text = "#d7d7d7"
+subtext1 = "#c3c3c3"
+subtext0 = "#aeaeae"
+overlay2 = "#9a9a9a"
+overlay1 = "#858585"
+overlay0 = "#717171"
+surface2 = "#5c5c5c"
+surface1 = "#494949"
+surface0 = "#343434"
+base = "#202020"
+mantle = "#191919"
+crust = "#121212"

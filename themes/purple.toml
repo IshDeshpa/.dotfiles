@@ -1,0 +1,35 @@
+# Catppuccin Mocha with a purple accent family.
+# Accents keep each role's lightness and chroma from mocha; only the hue changes.
+# Neutrals are unchanged from the flavor.
+
+[meta]
+flavor = "mocha"
+theme = "purple"
+
+[colors]
+rosewater = "#e6e3f4"
+flamingo = "#d9d3f1"
+pink = "#d7cbff"
+mauve = "#bfaafe"
+red = "#b69ef9"
+maroon = "#bcadec"
+peach = "#cab8ff"
+yellow = "#e7dcff"
+green = "#d5c2ff"
+teal = "#d4c7ff"
+sky = "#d0c2fe"
+sapphire = "#bfaff3"
+blue = "#b8a5f3"
+lavender = "#c7b8f8"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"

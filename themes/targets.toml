@@ -1,0 +1,121 @@
+# How the palette reaches each file. Read by scripts/apply-theme.py.
+# Templates are relative to themes/templates/.
+# whole: the file is generated.   blocks: text between BEGIN_THEME/END_THEME markers.
+# json: a string value inside a JSON file.   line: one line matching a regex.
+
+[[whole]]
+dest = "waybar/colors.css"
+template = "waybar/colors.css.tmpl"
+
+[[whole]]
+dest = "fuzzel/blue.ini"
+template = "fuzzel/blue.ini.tmpl"
+
+[[whole]]
+dest = "/home/ishdeshpa/mnt/vault/.obsidian/snippets/palette.css"
+template = "obsidian/palette.css.tmpl"
+
+[[blocks]]
+dest = "kitty/kitty.conf"
+comment = ["#", ""]
+[[blocks.block]]
+name = "colors"
+template = "kitty/kitty.conf/colors.tmpl"
+
+[[blocks]]
+dest = "mako/config"
+comment = ["#", ""]
+[[blocks.block]]
+name = "colors"
+template = "mako/config/colors.tmpl"
+[[blocks.block]]
+name = "urgency"
+template = "mako/config/urgency.tmpl"
+
+[[blocks]]
+dest = "swaylock/config"
+comment = ["#", ""]
+[[blocks.block]]
+name = "colors"
+template = "swaylock/config/colors.tmpl"
+
+[[blocks]]
+dest = "niri/config.kdl"
+comment = ["//", ""]
+[[blocks.block]]
+name = "output"
+template = "niri/config.kdl/output.tmpl"
+[[blocks.block]]
+name = "focus-ring"
+template = "niri/config.kdl/focus-ring.tmpl"
+[[blocks.block]]
+name = "border"
+template = "niri/config.kdl/border.tmpl"
+[[blocks.block]]
+name = "shadow"
+template = "niri/config.kdl/shadow.tmpl"
+
+[[blocks]]
+dest = "starship.toml"
+comment = ["#", ""]
+[[blocks.block]]
+name = "palette"
+template = "starship.toml/palette.tmpl"
+
+[[blocks]]
+dest = "waterfox/chrome/userChrome.css"
+comment = ["/*", "*/"]
+[[blocks.block]]
+name = "palette"
+template = "shared/css-vars.tmpl"
+
+[[blocks]]
+dest = "userContent.css"
+comment = ["/*", "*/"]
+[[blocks.block]]
+name = "palette"
+template = "shared/css-vars.tmpl"
+
+[[blocks]]
+dest = "scripts/tailscale/preview/preview.css"
+comment = ["/*", "*/"]
+[[blocks.block]]
+name = "palette"
+template = "shared/css-vars.tmpl"
+
+[[blocks]]
+dest = "waterfox/tab-clusterer/background.js"
+comment = ["//", ""]
+[[blocks.block]]
+name = "palette"
+template = "shared/js-theme.tmpl"
+
+[[blocks]]
+dest = "waterfox/tab-clusterer/icons/icon.svg"
+comment = ["<!--", "-->"]
+[[blocks.block]]
+name = "palette"
+template = "waterfox/tab-clusterer/icons/icon.svg/palette.tmpl"
+
+[[json]]
+dest = "dark-reader.json"
+key = ["theme", "stylesheet"]
+comment = ["/*", "*/"]
+[[json.block]]
+name = "palette"
+template = "shared/css-vars.tmpl"
+
+[[line]]
+dest = "tmux/tmux.conf"
+pattern = '^set -g @catppuccin_flavour .*$'
+template = "tmux/tmux.conf.flavour.tmpl"
+
+[[line]]
+dest = ".tmux.conf"
+pattern = '^set -g @catppuccin_flavor .*$'
+template = "dot-tmux.conf.flavor.tmpl"
+
+[[line]]
+dest = "nvim/lua/plugins/colors.lua"
+pattern = '^      flavour = "[a-z]+", -- default$'
+template = "nvim/colors.lua.flavour.tmpl"

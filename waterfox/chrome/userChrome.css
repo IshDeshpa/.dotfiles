@@ -1,3 +1,33 @@
+/* BEGIN_THEME palette */
+:root {
+  --ctp-rosewater: #dce6f6;
+  --ctp-flamingo: #c8d9f4;
+  --ctp-pink: #b8d6ff;
+  --ctp-mauve: #8dbaff;
+  --ctp-red: #7eb0ff;
+  --ctp-maroon: #96b9f2;
+  --ctp-peach: #9fc7ff;
+  --ctp-yellow: #c9e6ff;
+  --ctp-green: #a6d2ff;
+  --ctp-teal: #b3d2ff;
+  --ctp-sky: #adceff;
+  --ctp-sapphire: #97bcf9;
+  --ctp-blue: #89b4fa;
+  --ctp-lavender: #a1c4fe;
+  --ctp-text: #cdd6f4;
+  --ctp-subtext1: #bac2de;
+  --ctp-subtext0: #a6adc8;
+  --ctp-overlay2: #9399b2;
+  --ctp-overlay1: #7f849c;
+  --ctp-overlay0: #6c7086;
+  --ctp-surface2: #585b70;
+  --ctp-surface1: #45475a;
+  --ctp-surface0: #313244;
+  --ctp-base: #1e1e2e;
+  --ctp-mantle: #181825;
+  --ctp-crust: #11111b;
+}
+/* END_THEME palette */
 /* Colors come from the Catppuccin Mocha - Blue theme; this file only tweaks structure. */
 
 #navigator-toolbox,
@@ -24,8 +54,8 @@
 }
 
 /* Mauve accent on focus */
-#urlbar[focused="true"] > #urlbar-background {
-  outline: 1px solid #cba6f7 !important;
+#urlbar[focused] > #urlbar-background {
+  outline: 1px solid var(--ctp-mauve) !important;
   outline-offset: -1px !important;
 }
 
@@ -59,6 +89,9 @@
 #navigator-toolbox {
   overflow: visible !important;
   contain: none !important;
+  /* Lift the toolbox above the page and sidebars so the revealed nav bar isn't covered */
+  position: relative !important;
+  z-index: 1000 !important;
 }
 
 #nav-bar {
@@ -70,20 +103,29 @@
   z-index: 1000 !important;
   opacity: 0 !important;
   pointer-events: none !important;
-  background: var(--toolbar-bgcolor, #1e1e2e) !important;
-  transition: opacity 120ms ease-in-out !important;
+  background: var(--toolbar-bgcolor, var(--ctp-base)) !important;
+  /* No transition when hiding: the hidden state's transition is what applies, so both bars drop out in one frame */
+  transition: none !important;
 }
 
+/* Fade in when revealed (the transition comes from this shown state, so it only applies on the way in) */
 #nav-bar:focus-within,
-#nav-bar:has(#urlbar[focused="true"]),
+#nav-bar:has(#urlbar[focused]),
 #nav-bar:has(#urlbar[open]),
 #nav-bar:has(toolbarbutton[open="true"]) {
   opacity: 1 !important;
   pointer-events: auto !important;
+  transition: opacity 120ms ease-in-out !important;
 }
 
-/* The expanded URL bar sits in the top layer and ignores the nav bar's opacity */
-#urlbar:not([focused="true"]):not([open]) {
+/* The expanded URL bar sits in the top layer and ignores the nav bar's opacity.
+   It uses the same fade-in-only transition so both bars hide in step. */
+#urlbar[focused],
+#urlbar[open] {
+  transition: opacity 120ms ease-in-out !important;
+}
+
+#urlbar:not([focused]):not([open]) {
   opacity: 0 !important;
   pointer-events: none !important;
 }

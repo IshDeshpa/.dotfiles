@@ -1,3 +1,33 @@
+// BEGIN_THEME palette
+const THEME = {
+  rosewater: "#dce6f6",
+  flamingo: "#c8d9f4",
+  pink: "#b8d6ff",
+  mauve: "#8dbaff",
+  red: "#7eb0ff",
+  maroon: "#96b9f2",
+  peach: "#9fc7ff",
+  yellow: "#c9e6ff",
+  green: "#a6d2ff",
+  teal: "#b3d2ff",
+  sky: "#adceff",
+  sapphire: "#97bcf9",
+  blue: "#89b4fa",
+  lavender: "#a1c4fe",
+  text: "#cdd6f4",
+  subtext1: "#bac2de",
+  subtext0: "#a6adc8",
+  overlay2: "#9399b2",
+  overlay1: "#7f849c",
+  overlay0: "#6c7086",
+  surface2: "#585b70",
+  surface1: "#45475a",
+  surface0: "#313244",
+  base: "#1e1e2e",
+  mantle: "#181825",
+  crust: "#11111b",
+};
+// END_THEME palette
 const DEFAULTS = {
   api: "ollama", // "ollama" -> POST /api/embed, "openai" -> POST /v1/embeddings (llama.cpp, vLLM, ...)
   endpoint: "http://localhost:11434",
@@ -366,13 +396,40 @@ browser.commands.onCommand.addListener(async (command) => {
   // The switcher is the popup itself; openPopup is allowed because a shortcut is a user action.
   if (command === "quick-switch") return browser.action.openPopup();
   if (command !== "organize-tabs") return;
-  await badge("...", "#89b4fa");
+  await badge("...", THEME.blue);
   const r = await runOrganize();
   if (r.error) console.error("Tab Clusterer:", r.error);
-  await badge(r.error ? "!" : String(r.groups.length), r.error ? "#f38ba8" : "#a6e3a1");
+  await badge(r.error ? "!" : String(r.groups.length), r.error ? THEME.red : THEME.green);
   setTimeout(() => browser.action.setBadgeText({ text: "" }), 4000);
 });
 
 browser.runtime.onMessage.addListener((msg) => {
   if (msg?.type === "organize") return runOrganize();
+});
+
+// Right-click a tab -> copy the URLs of every multi-selected (highlighted) tab in its window, one per line.
+// The clicked tab is always highlighted when it's the only selection, so this also copies a single link.
+browser.menus.removeAll().then(() => browser.menus.create({
+  id: "copy-tab-links",
+  title: "Copy Links of Selected Tabs",
+  contexts: ["tab"],
+}));
+
+browser.menus.onClicked.addListener(async (info, tab) => {
+  if (info.menuItemId !== "copy-tab-links") return;
+  const selected = await browser.tabs.query({ windowId: tab.windowId, highlighted: true });
+  const text = selected.map((t) => t.url).filter(Boolean).join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    // Fallback for when the async clipboard API is refused in this context.
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  await badge(String(selected.length), THEME.green);
+  setTimeout(() => browser.action.setBadgeText({ text: "" }), 2000);
 });

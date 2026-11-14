@@ -1,12 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
-  <rect width="96" height="96" rx="20" fill="#1e1e2e"/>
-  <g stroke="#cdd6f4" stroke-width="5" stroke-linecap="round" fill="none">
+  <!-- BEGIN_THEME palette -->
+  <style>
+    .f-base { fill: #1e1e2e; }
+    .f-blue { fill: #89b4fa; }
+    .f-green { fill: #a6d2ff; }
+    .f-yellow { fill: #c9e6ff; }
+    .s-text { stroke: #cdd6f4; }
+  </style>
+  <!-- END_THEME palette -->
+  <rect width="96" height="96" rx="20" class="f-base"/>
+  <g class="s-text" stroke-width="5" stroke-linecap="round" fill="none">
     <path d="M24 22v52M24 36h22M24 62h22M46 36v0"/>
     <path d="M58 36h14M58 62h14"/>
   </g>
-  <rect x="14" y="14" width="20" height="16" rx="4" fill="#89b4fa"/>
-  <rect x="46" y="28" width="22" height="16" rx="4" fill="#a6e3a1"/>
-  <rect x="46" y="54" width="22" height="16" rx="4" fill="#f9e2af"/>
-  <rect x="68" y="28" width="14" height="16" rx="4" fill="#a6e3a1" opacity=".6"/>
-  <rect x="68" y="54" width="14" height="16" rx="4" fill="#f9e2af" opacity=".6"/>
+  <rect x="14" y="14" width="20" height="16" rx="4" class="f-blue"/>
+  <rect x="46" y="28" width="22" height="16" rx="4" class="f-green"/>
+  <rect x="46" y="54" width="22" height="16" rx="4" class="f-yellow"/>
+  <rect x="68" y="28" width="14" height="16" rx="4" class="f-green" opacity=".6"/>
+  <rect x="68" y="54" width="14" height="16" rx="4" class="f-yellow" opacity=".6"/>
 </svg>

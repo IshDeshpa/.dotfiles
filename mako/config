@@ -1,9 +1,11 @@
 # Colors
 
-background-color=#24273a
-text-color=#cad3f5
-border-color=#8aadf4
-progress-color=over #363a4f
+# BEGIN_THEME colors
+background-color=#1e1e2e
+text-color=#cdd6f4
+border-color=#89b4fa
+progress-color=over #313244
+# END_THEME colors
 anchor=top-right
 width=300
 height=110
@@ -17,6 +19,8 @@ default-timeout=5000
 ignore-timeout=1
 
 [urgency=high]
-border-color=#f5a97f
+# BEGIN_THEME urgency
+border-color=#9fc7ff
+# END_THEME urgency
 default-timeout=0
 layer=overlay

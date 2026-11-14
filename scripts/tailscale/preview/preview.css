@@ -1,9 +1,39 @@
+/* BEGIN_THEME palette */
+:root {
+  --ctp-rosewater: #dce6f6;
+  --ctp-flamingo: #c8d9f4;
+  --ctp-pink: #b8d6ff;
+  --ctp-mauve: #8dbaff;
+  --ctp-red: #7eb0ff;
+  --ctp-maroon: #96b9f2;
+  --ctp-peach: #9fc7ff;
+  --ctp-yellow: #c9e6ff;
+  --ctp-green: #a6d2ff;
+  --ctp-teal: #b3d2ff;
+  --ctp-sky: #adceff;
+  --ctp-sapphire: #97bcf9;
+  --ctp-blue: #89b4fa;
+  --ctp-lavender: #a1c4fe;
+  --ctp-text: #cdd6f4;
+  --ctp-subtext1: #bac2de;
+  --ctp-subtext0: #a6adc8;
+  --ctp-overlay2: #9399b2;
+  --ctp-overlay1: #7f849c;
+  --ctp-overlay0: #6c7086;
+  --ctp-surface2: #585b70;
+  --ctp-surface1: #45475a;
+  --ctp-surface0: #313244;
+  --ctp-base: #1e1e2e;
+  --ctp-mantle: #181825;
+  --ctp-crust: #11111b;
+}
+/* END_THEME palette */
 * { font-family: sans-serif; font-size: 16px; }
-window#waybar { background: #24283b; color: #c0caf5; }
+window#waybar { background: var(--ctp-surface0); color: var(--ctp-text); }
 .modules-center > widget > label { padding: 0 10px; }
 /* Added after the text-only preview rendered correctly on Waybar 0.15.0. */
-label.us { color: #89b4fa; }
-label.non-us { color: #a6e3a1; }
-label.stopped, label.error { color: #f38ba8; }
-label.connecting, label.unverified { color: #f9e2af; }
-label.direct { color: #cdd6f4; }
+label.us { color: var(--ctp-blue); }
+label.non-us { color: var(--ctp-green); }
+label.stopped, label.error { color: var(--ctp-red); }
+label.connecting, label.unverified { color: var(--ctp-yellow); }
+label.direct { color: var(--ctp-text); }

@@ -1,4 +1,4 @@
-@import "macchiato.css";
+@import "colors.css";
 * {
     border: none;
     border-radius: 10px;
@@ -9,17 +9,17 @@
 }
 
 window#waybar {
-    color: #eeeeee;
+    color: @rosewater;
     background: transparent;
 }
 
 tooltip {
-    background: #1A1B26;
+    background: @mantle;
     opacity: 0.8;
     border-radius: 10px;
     border-width: 2px;
     border-style: solid;
-    border-color: #11111b;
+    border-color: @crust;
 }
 
 .timer {
@@ -29,34 +29,34 @@ tooltip {
 }
 
 tooltip label {
-    color: #eeeeee;
+    color: @rosewater;
 }
 
 #workspaces button {
     padding: 5px;
-    color: #7c7f93;
+    color: @overlay1;
     margin-right: 5px;
 }
 
 #workspaces button.active {
-    color: #a6adc8;
+    color: @subtext0;
 }
 
 #workspaces button.focused {
-    color: #eeeeee;
-    background: #737aa2;
+    color: @rosewater;
+    background: @overlay1;
     border-radius: 10px;
 }
 
 #workspaces button.urgent {
-    color: #11111b;
-    background: #a6e3a1;
+    color: @crust;
+    background: @green;
     border-radius: 10px;
 }
 
 #workspaces button:hover {
-    background: #1A1B26;
-    color: #eeeeee;
+    background: @mantle;
+    color: @rosewater;
     border-radius: 10px;
 }
 
@@ -119,7 +119,7 @@ tooltip label {
 
 #clock {
     border-radius: 10px;
-    color: #7AA2F7;
+    color: @blue;
 }
 
 #workspaces,
@@ -133,7 +133,7 @@ tooltip label {
 }
 
 #temperature.critical {
-    color: #F7768E;
+    color: @red;
 }
 
 #workspaces {
@@ -142,13 +142,13 @@ tooltip label {
 }
 
 #custom-power_profile {
-    color: #9ECE6A;
+    color: @green;
     border-left: 0px;
     border-right: 0px;
 }
 
 #custom-recording.recording {
-    color: #f38ba8;
+    color: @red;
     font-size: 11px;
     padding: 0 8px;
 }
@@ -173,7 +173,7 @@ tooltip label {
 }
 
 #taskbar button:hover {
-    background: #1A2B26;
+    background: @crust;
 }
 
 #network {
@@ -190,7 +190,7 @@ tooltip label {
 }
 
 #custom-pomodoro {
-    color: #F7768E;
+    color: @red;
     border-left: 0px;
     border-right: 0px;
     margin-right: 0px;
@@ -201,11 +201,11 @@ tooltip label {
 }
 
 #temperature {
-    color: #BB9AF7;
+    color: @mauve;
 }
 
 #memory {
-    color: #73DACA;
+    color: @teal;
 }
 
 #custom-tailscale {

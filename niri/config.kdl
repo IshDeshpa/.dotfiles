@@ -218,7 +218,7 @@ layout {
 
         // Color of the ring on the active monitor.
         // BEGIN_THEME focus-ring
-        active-color "#97bcf9"
+        active-color "#74c7ec"
 
         // Color of the ring on inactive monitors.
         inactive-color "#45475a"
@@ -248,7 +248,7 @@ layout {
 
         width 4
         // BEGIN_THEME border
-        active-color "#9fc7ff"
+        active-color "#fab387"
         inactive-color "#45475a"
         // END_THEME border
 
@@ -363,6 +363,15 @@ window-rule {
     open-floating true
 }
 
+// Respect Powder Game 3D's X11-requested size and open it centered.
+window-rule {
+    match app-id="^PowderGame3D$"
+    match app-id="^Xpra$" title="^Powder Game 3D on vast-xpra$"
+    open-floating true
+    default-column-width {}
+    default-window-height {}
+}
+
 
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
@@ -442,7 +451,7 @@ binds {
     XF86AudioRaiseVolume allow-when-locked=true { spawn "pactl" "set-sink-volume" "@DEFAULT_SINK@" "+5%"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "pactl" "set-sink-volume" "@DEFAULT_SINK@" "-5%"; }
     XF86AudioMute        allow-when-locked=true { spawn "pactl" "set-sink-mute" "@DEFAULT_SINK@" "toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn "pactl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "pactl" "set-source-mute" "@DEFAULT_SOURCE@" "toggle"; }
 
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "-c" "backlight" "-d" "amdgpu_bl1" "s" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-c" "backlight" "-d" "amdgpu_bl1" "s" "10%-"; }

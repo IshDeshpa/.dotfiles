@@ -223,6 +223,11 @@ class Contracts(unittest.TestCase):
                 self.assertEqual(r.status_json(False)['class'], expected)
                 self.assertEqual(r.read('verified.json'), {})
 
+    def test_running_without_exit_node_is_shown_as_vpn_on(self):
+        with patch.object(r.Runner, 'status', return_value=status(active=None)):
+            self.assertEqual(r.status_json(False),
+                             {'text': 'VPN on', 'class': 'direct', 'alt': 'direct'})
+
     def test_loading_records_require_identity_and_deadline(self):
         record = dict(pid=os.getpid(), start=r.identity(os.getpid()), boot=r.BOOT,
                       deadline=time.monotonic() + 10, loading=True)

@@ -3,8 +3,8 @@
   <style>
     .f-base { fill: #1e1e2e; }
     .f-blue { fill: #89b4fa; }
-    .f-green { fill: #a6d2ff; }
-    .f-yellow { fill: #c9e6ff; }
+    .f-green { fill: #a6e3a1; }
+    .f-yellow { fill: #f9e2af; }
     .s-text { stroke: #cdd6f4; }
   </style>
   <!-- END_THEME palette -->

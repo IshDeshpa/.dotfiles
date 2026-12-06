@@ -28,7 +28,7 @@ DISCOVERY_WAIT = 20
 BOOT = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
 CANCEL = threading.Event()
 TEXT = {'stopped': 'VPN off', 'connecting': 'VPN switching…', 'us': 'VPN US',
-        'non-us': 'VPN non-US', 'unverified': 'VPN unverified', 'direct': 'VPN direct',
+        'non-us': 'VPN non-US', 'unverified': 'VPN unverified', 'direct': 'VPN on',
         'error': 'VPN unavailable'}
 
 

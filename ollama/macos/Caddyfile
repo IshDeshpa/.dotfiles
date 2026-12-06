@@ -1,0 +1,10 @@
+{
+  auto_https off
+}
+
+:11435 {
+  bind 127.0.0.1
+  reverse_proxy 127.0.0.1:11434 {
+    header_up Host "localhost:11434"
+  }
+}

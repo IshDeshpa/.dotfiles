@@ -233,7 +233,7 @@ tooltip label {
 }
 
 #custom-tailscale.direct {
-    color: #cdd6f4;
+    color: #a6e3a1;
 }
 
 /* Tighter spacing for the right-hand modules */
@@ -244,5 +244,11 @@ tooltip label {
 #backlight,
 #battery,
 #tray {
+    padding: 0px 5px;
+}
+
+/* Current theme name */
+#custom-theme {
+    color: @blue;
     padding: 0px 5px;
 }

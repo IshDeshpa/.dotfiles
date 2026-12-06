@@ -1,19 +1,19 @@
 /* BEGIN_THEME palette */
 :root {
-  --ctp-rosewater: #dce6f6;
-  --ctp-flamingo: #c8d9f4;
-  --ctp-pink: #b8d6ff;
-  --ctp-mauve: #8dbaff;
-  --ctp-red: #7eb0ff;
-  --ctp-maroon: #96b9f2;
-  --ctp-peach: #9fc7ff;
-  --ctp-yellow: #c9e6ff;
-  --ctp-green: #a6d2ff;
-  --ctp-teal: #b3d2ff;
-  --ctp-sky: #adceff;
-  --ctp-sapphire: #97bcf9;
+  --ctp-rosewater: #f5e0dc;
+  --ctp-flamingo: #f2cdcd;
+  --ctp-pink: #f5c2e7;
+  --ctp-mauve: #cba6f7;
+  --ctp-red: #f38ba8;
+  --ctp-maroon: #eba0ac;
+  --ctp-peach: #fab387;
+  --ctp-yellow: #f9e2af;
+  --ctp-green: #a6e3a1;
+  --ctp-teal: #94e2d5;
+  --ctp-sky: #89dceb;
+  --ctp-sapphire: #74c7ec;
   --ctp-blue: #89b4fa;
-  --ctp-lavender: #a1c4fe;
+  --ctp-lavender: #b4befe;
   --ctp-text: #cdd6f4;
   --ctp-subtext1: #bac2de;
   --ctp-subtext0: #a6adc8;

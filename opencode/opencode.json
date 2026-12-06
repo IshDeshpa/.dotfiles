@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/muse-glimmer:30b-mlx",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "https://mac.tailfdcad.ts.net/v1",
+        "apiKey": "ollama"
+      }
+    }
+  }
+}

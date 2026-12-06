@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 states = {'stopped': 'VPN off', 'connecting': 'VPN switching…', 'us': 'VPN US',
-          'non-us': 'VPN non-US', 'direct': 'VPN direct',
+          'non-us': 'VPN non-US', 'direct': 'VPN on',
           'unverified': 'VPN unverified', 'error': 'VPN unavailable'}
 root = Path(os.environ.get('TAILSCALE_PREVIEW_RUNTIME', '/tmp/tailscale-waybar-preview'))
 root.mkdir(mode=0o700, exist_ok=True)

@@ -17,7 +17,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-COLORS = ["base", "red", "green", "blue", "purple", "mono"]
+COLORS = ["base", "red", "green", "blue", "purple", "mono",
+          "monokai", "dracula", "tokyonight", "gruvbox"]
 STATE_DIR = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "dotfiles"
 STATE = STATE_DIR / "theme.json"
 LOG = STATE_DIR / "theme.log"
@@ -61,6 +62,7 @@ def main() -> None:
         print(f"Theme {color} failed; see {LOG}", file=sys.stderr)
         sys.exit(result.returncode)
     STATE.write_text(json.dumps({"color": color}) + "\n")
+    subprocess.run(["pkill", "-RTMIN+10", "-x", "waybar"], capture_output=True)  # refresh the theme label
     print(f"Theme: {color}")
 
 

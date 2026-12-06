@@ -1,0 +1,35 @@
+# Monokai, mapped onto the 26 palette roles.
+# Upstream colors: background, foreground, comment, line highlight, and the classic accents. Monokai has no blue or lavender variants, so those are derived.
+# Derived values are marked in each line.
+
+[meta]
+flavor = "mocha"
+theme = "monokai"
+
+[colors]
+rosewater = "#f9d7c4"  # derived
+flamingo = "#f4a4a4"  # derived
+pink = "#ff6ac1"  # derived
+mauve = "#ae81ff"
+red = "#f92672"
+maroon = "#c2185b"  # derived
+peach = "#fd971f"
+yellow = "#e6db74"
+green = "#a6e22e"
+teal = "#a1efe4"
+sky = "#8fe9f7"  # derived
+sapphire = "#4fb4d8"  # derived
+blue = "#66d9ef"
+lavender = "#c3a6ff"  # derived
+text = "#f8f8f2"
+subtext1 = "#dcdcd4"  # derived
+subtext0 = "#b8b8ad"  # derived
+overlay2 = "#9b9a8c"  # derived
+overlay1 = "#8f8c7a"  # derived
+overlay0 = "#75715e"
+surface2 = "#5e5b4f"  # derived
+surface1 = "#4a4a40"  # derived
+surface0 = "#3e3d32"
+base = "#272822"
+mantle = "#1f201b"  # derived
+crust = "#181915"  # derived

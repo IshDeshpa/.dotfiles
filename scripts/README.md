@@ -1,5 +1,14 @@
 # Dotfiles health check
 
+Waybar's battery module runs `scripts/battery.sh` once per update (every 10
+seconds, plus battery events). The script checks the first system battery. While
+discharging without external power, it warns at 15% or below and requests
+hibernation immediately below 5% (integer readings 0–4%). Failed requests are
+logged and retried after 60 seconds. Hibernation must already work on the host.
+Cooldowns and a lock in `$XDG_RUNTIME_DIR/waybar-battery` prevent duplicate actions
+across bar outputs. The old `battery.service` is disabled; protection runs only
+while Waybar is running. Reload Waybar after changing its configuration.
+
 Run `~/.dotfiles/scripts/health-check.sh` from any directory. New interactive
 Bash and Fish shells also provide the `dotfiles-check` alias.
 

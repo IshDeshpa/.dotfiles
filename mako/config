@@ -20,7 +20,7 @@ ignore-timeout=1
 
 [urgency=high]
 # BEGIN_THEME urgency
-border-color=#9fc7ff
+border-color=#fab387
 # END_THEME urgency
 default-timeout=0
 layer=overlay

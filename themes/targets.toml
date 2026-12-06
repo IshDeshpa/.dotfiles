@@ -115,7 +115,6 @@ dest = ".tmux.conf"
 pattern = '^set -g @catppuccin_flavor .*$'
 template = "dot-tmux.conf.flavor.tmpl"
 
-[[line]]
-dest = "nvim/lua/plugins/colors.lua"
-pattern = '^      flavour = "[a-z]+", -- default$'
-template = "nvim/colors.lua.flavour.tmpl"
+[[whole]]
+dest = "nvim/colors/palette.lua"
+template = "nvim/colors/palette.lua.tmpl"

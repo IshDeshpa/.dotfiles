@@ -16,6 +16,7 @@
   ],
   "modules-right": [
 //    "custom/pomodoro",
+    "custom/theme",
     "network",
     "custom/tailscale",
     "custom/timer",
@@ -76,6 +77,8 @@
     "format-icons": ["󰃞", "󰃟", "󰃠", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓"]
   },
   "battery": {
+    "interval": 10,
+    "on-update": "~/.dotfiles/scripts/battery.sh",
     "states": {
       "warning": 30,
       "critical": 15
@@ -152,6 +155,12 @@
     "tooltip": false,
     "return-type": "json",
     "interval": 5,
+  },
+  "custom/theme": {
+    "exec": "cat \"$HOME/.local/state/dotfiles/theme.json\" 2>/dev/null | jq -r .color 2>/dev/null || echo base",
+    "format": "{}",
+    "signal": 10,
+    "tooltip": false
   },
   "custom/weather": {
     "format": "{}°",

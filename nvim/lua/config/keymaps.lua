@@ -88,3 +88,4 @@ vim.keymap.set("n", "<leader>bo", function()
     end
   end
 end, { desc = "Close all other buffers" })
+

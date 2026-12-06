@@ -1,0 +1,35 @@
+# Dracula, mapped onto the 26 palette roles.
+# Upstream colors: background, foreground, current line, comment, and the 8 named accents. Dracula has no blue, so blue and sapphire are derived.
+# Derived values are marked in each line.
+
+[meta]
+flavor = "mocha"
+theme = "dracula"
+
+[colors]
+rosewater = "#ffd6e8"  # derived
+flamingo = "#ff9ac8"  # derived
+pink = "#ff79c6"
+mauve = "#c9a5ff"  # derived
+red = "#ff5555"
+maroon = "#e0456b"  # derived
+peach = "#ffb86c"
+yellow = "#f1fa8c"
+green = "#50fa7b"
+teal = "#8be9fd"
+sky = "#7fd6ff"  # derived
+sapphire = "#6ec2f0"  # derived
+blue = "#6fb6ff"  # derived
+lavender = "#bd93f9"
+text = "#f8f8f2"
+subtext1 = "#dededa"  # derived
+subtext0 = "#bfbfb8"  # derived
+overlay2 = "#9aa0bd"  # derived
+overlay1 = "#7f85a3"  # derived
+overlay0 = "#6272a4"
+surface2 = "#565a70"  # derived
+surface1 = "#44475a"
+surface0 = "#383a4a"  # derived
+base = "#282a36"
+mantle = "#21222c"
+crust = "#191a21"

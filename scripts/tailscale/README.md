@@ -128,7 +128,7 @@ and recovered by the next action that acquires the lock.
 
 The repository's `waybar/config.jsonc` uses left click to toggle and right click
 to open the menu. Tooltips are disabled; signal 9 and five-second polling refresh
-status. Labels distinguish off, switching, US, non-US, direct, unverified, and
+status. Labels distinguish off, switching, US, non-US, on without an exit node, unverified, and
 unavailable states. Connected labels require HTTPS verification less than
 60 seconds old; expired verification triggers a bounded background check.
 

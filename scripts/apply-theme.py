@@ -56,7 +56,6 @@ RELOADS = {
     "tmux": (["tmux", "has-session"], ["tmux", "source-file", str(Path.home() / ".tmux.conf")]),
 }
 NOT_RELOADED = [
-    "nvim: restart running instances; the flavor is read at startup",
     "Waterfox: restart it to load userChrome, userContent, and the tab clusterer",
     "Dark Reader: import dark-reader.json in its settings; it is not read from disk",
     "Obsidian: snippet edits usually apply on their own; restart Obsidian if they don't",
@@ -116,19 +115,37 @@ def reload_kitty() -> None:
 def set_wallpaper(theme: str) -> None:
     """Restart swaybg with the wallpaper for this theme's accent (base uses the original)."""
     accent = theme
-    image = REPO / ("dark-cat-rosewater.png" if accent == "base" else f"dark-cat-{accent}.png")
+    image = REPO / f"dark-cat-{accent}.png"
     if not image.is_file():
-        print(f"No wallpaper for {accent}: {image} not found", file=sys.stderr)
-        return
+        print(f"No {accent} wallpaper; using the original", file=sys.stderr)
+        image = REPO / "dark-cat-rosewater.png"
     subprocess.run(["pkill", "-x", "swaybg"], capture_output=True)
     subprocess.Popen(["swaybg", "-i", str(image)], start_new_session=True,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print(f"Set wallpaper {image.name}")
 
 
+def reload_nvim() -> None:
+    """Re-run the palette colorscheme in every running nvim (each listens on a socket)."""
+    sockets = sorted(Path(f"/run/user/{os.getuid()}").glob("nvim.*.0"))
+    if not sockets:
+        print("Not running: nvim")
+        return
+    for socket in sockets:
+        result = subprocess.run(
+            ["nvim", "--server", str(socket), "--remote-expr", 'execute("colorscheme palette")'],
+            capture_output=True, text=True,
+        )
+        if result.returncode == 0:
+            print(f"Reloaded nvim {socket.name}")
+        else:
+            print(f"Could not reload nvim {socket.name}: {result.stderr.strip()}", file=sys.stderr)
+
+
 def reload_apps(theme: str) -> None:
     set_wallpaper(theme)
     reload_kitty()
+    reload_nvim()
     for app, (check, command) in RELOADS.items():
         if subprocess.run(check, capture_output=True).returncode != 0:
             print(f"Not running: {app}")

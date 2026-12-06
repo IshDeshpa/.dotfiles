@@ -1,0 +1,35 @@
+# Tokyo Night, mapped onto the 26 palette roles.
+# Upstream colors: Tokyo Night (night) terminal and UI shades. Tokyo Night has no rosewater, flamingo, or maroon, so those are derived.
+# Derived values are marked in each line.
+
+[meta]
+flavor = "mocha"
+theme = "tokyonight"
+
+[colors]
+rosewater = "#f1cfd0"  # derived
+flamingo = "#f0a0a8"  # derived
+pink = "#f5a6c6"  # derived
+mauve = "#bb9af7"
+red = "#f7768e"
+maroon = "#db4b4b"
+peach = "#ff9e64"
+yellow = "#e0af68"
+green = "#9ece6a"
+teal = "#73daca"
+sky = "#7dcfff"
+sapphire = "#2ac3de"
+blue = "#7aa2f7"
+lavender = "#a9b8f5"  # derived
+text = "#c0caf5"
+subtext1 = "#a9b1d6"
+subtext0 = "#8b93b8"  # derived
+overlay2 = "#737aa2"
+overlay1 = "#646d95"  # derived
+overlay0 = "#565f89"
+surface2 = "#545c7e"
+surface1 = "#414868"
+surface0 = "#292e42"
+base = "#1a1b26"
+mantle = "#16161e"
+crust = "#101014"  # derived
